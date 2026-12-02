@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSort - Triagem Inteligente</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="marca">
+            <h1>♻ EcoSort</h1>
+            <p>Sistema Inteligente de Triagem de Resíduos</p>
+        </div>
+        <span class="status" id="status">Conectando...</span>
+    </header>
+
+    <main>
+        <section class="painel">
+            <h2>Nova análise</h2>
+            <p>Selecione uma imagem ou vídeo para identificar os materiais recicláveis.</p>
+
+            <input type="file" id="arquivo" accept="image/*,video/*">
+
+            <div class="controle">
+                <label>
+                    Confiança mínima:
+                    <strong id="valorConfianca">25%</strong>
+                </label>
+
+                <input type="range" id="confianca"
+                       min="10" max="90" value="25">
+            </div>
+
+            <button id="btnAnalisar" onclick="analisar()">
+                Analisar arquivo
+            </button>
+
+            <p id="mensagem" aria-live="polite"></p>
+        </section>
+
+        <div class="imagens">
+            <section class="painel">
+                <h2>arquivo original</h2>
+                <div class="visualizacao">
+                <img id="original" alt="Imagem original" hidden>
+                <video id="videoOriginal" controls hidden></video>
+                </div>
+            </section>
+
+            <section class="painel">
+                <h2>Resultado da detecção</h2>
+                <div class="visualizacao">
+                    <img id="resultado" alt="Resultado da análise" hidden>
+                    <video id="videoResultado" controls hidden></video>
+                </div>
+
+                <a id="baixarVideo" download hidden>
+                     Baixar vídeo processado
+                </a>
+            </section>
+        </div>
+
+        <section class="painel">
+            <h2>Estatísticas da análise</h2>
+
+            <div class="indicadores">
+                <div class="indicador total">
+                    <span>Total detectado</span>
+                    <strong id="total">0</strong>
+                </div>
+
+                <div class="indicador plastico">
+                    <span>Plástico</span>
+                    <strong id="plastico">0</strong>
+                </div>
+
+                <div class="indicador papel">
+                    <span>Papel</span>
+                    <strong id="papel">0</strong>
+                </div>
+
+                <div class="indicador metal">
+                    <span>Metal</span>
+                    <strong id="metal">0</strong>
+                </div>
+
+                <div class="indicador vidro">
+                    <span>Vidro</span>
+                    <strong id="vidro">0</strong>
+                </div>
+            </div>
+
+            <div id="grafico"></div>
+        </section>
+
+        <section class="painel">
+            <h2>Orientações de descarte</h2>
+            <div id="recomendacoes">
+                Nenhuma análise realizada.
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2>Histórico de análises</h2>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Arquivo</th>
+                            <th>Total</th>
+                            <th>Plástico</th>
+                            <th>Papel</th>
+                            <th>Metal</th>
+                            <th>Vidro</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historico"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        EcoSort | Processamento Digital de Imagens |
+        YOLO11n + FastAPI
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

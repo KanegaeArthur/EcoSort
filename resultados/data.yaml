@@ -1,0 +1,10 @@
+path: /content/EcoSort_dataset
+train: images/train
+val: images/val
+test: images/test
+nc: 4
+names:
+- plastico
+- papel
+- metal
+- vidro

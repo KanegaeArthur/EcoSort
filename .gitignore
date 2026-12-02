@@ -1,0 +1,20 @@
+# Arquivos temporarios do Python
+__pycache__/
+*.pyc
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Banco de dados local
+historico.db
+
+# Videos gerados
+videos_processados/
+
+# Pesos secundarios
+last.pt
+
+# Configuracoes locais
+.vscode/
+.env
